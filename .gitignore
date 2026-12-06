@@ -1,0 +1,15 @@
+﻿# runtime state and media - never committed
+tools/
+clips/
+shorts/samples/
+data/
+tmp/
+dist/
+.venv/
+__pycache__/
+*.pyc
+*.log
+
+# binaries are rebuilt, not shipped
+*.exe
+node_modules/

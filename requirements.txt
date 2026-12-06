@@ -1,0 +1,8 @@
+﻿# Only needed by the shorts pipeline (lib/faces.py, lib/transcribe.py).
+# The clip engine itself is pure Node + the bundled yt-dlp / FFmpeg binaries.
+faster-whisper>=1.1.0
+ctranslate2>=4.4.0
+opencv-python-headless>=4.10.0
+numpy>=1.26,<3
+nvidia-cublas-cu12; platform_system == "Windows"
+nvidia-cudnn-cu12>=9,<10; platform_system == "Windows"

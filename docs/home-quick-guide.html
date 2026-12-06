@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClipForge — Home PC Install & Fix Guide</title>
+<style>
+  :root{
+    --ink:#141420; --muted:#5b5b6b; --line:#e2e2ea; --panel:#f7f7fa;
+    --red:#e0304d; --purple:#7c4ddb; --ok:#128a5a; --warn:#b3720a;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:#fff; color:var(--ink);
+    font:15px/1.6 -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:44px 28px 70px}
+  header{border-bottom:3px solid; border-image:linear-gradient(90deg,var(--red),var(--purple)) 1; padding-bottom:18px; margin-bottom:28px}
+  .kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);font-weight:700}
+  h1{margin:8px 0 6px;font-size:34px;line-height:1.1;letter-spacing:-.02em}
+  h1 em{font-style:normal;background:linear-gradient(100deg,var(--red),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);margin:0;font-size:15px}
+  h2{margin:34px 0 12px;font-size:19px;letter-spacing:-.01em;padding-bottom:7px;border-bottom:1px solid var(--line)}
+  h2 span{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:7px;background:linear-gradient(135deg,var(--red),var(--purple));color:#fff;font-size:12px;margin-right:9px;vertical-align:2px}
+  h3{margin:22px 0 8px;font-size:14.5px}
+  p{margin:8px 0}
+  ul,ol{margin:8px 0 8px 22px;padding:0}
+  li{margin:4px 0}
+  code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:#f2f2f7;padding:2px 5px;border-radius:4px;border:1px solid #e6e6ee}
+  pre{margin:10px 0;padding:13px 15px;background:#12121a;color:#e9e9f2;border-radius:9px;overflow:auto;font-size:12.5px;line-height:1.55}
+  pre code{background:none;border:0;padding:0;color:inherit}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+  th{text-align:left;background:var(--panel);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line)}
+  td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+  .card{border:1px solid var(--line);border-radius:10px;padding:12px 13px;background:var(--panel)}
+  .card b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:3px}
+  .card span{font-size:13.5px}
+  .note{border-left:3px solid var(--warn);background:#fff9ee;padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:13.5px}
+  .ok{border-left-color:var(--ok);background:#eefaf4}
+  .prompt{position:relative;margin:10px 0}
+  .prompt pre{padding-top:30px}
+  .prompt:before{content:"copy this";position:absolute;top:8px;left:14px;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#8a8a9a}
+  .steps{counter-reset:s;list-style:none;margin-left:0}
+  .steps>li{counter-increment:s;position:relative;padding-left:34px;margin:12px 0}
+  .steps>li:before{content:counter(s);position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:50%;background:#12121a;color:#fff;display:grid;place-items:center;font-size:11.5px;font-weight:600}
+  .muted{color:var(--muted)}
+  footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+  @media print{
+    body{font-size:11.5px}
+    .wrap{max-width:none;padding:0}
+    h1{font-size:26px}
+    h2{margin-top:22px;break-after:avoid}
+    table{font-size:10.5px}
+    tr{break-inside:avoid}
+    pre{background:#f4f4f7;color:#111;border:1px solid #ddd;font-size:10px}
+    .note{break-inside:avoid}
+    .card{break-inside:avoid}
+  }
+  @media (max-width:700px){ .cards{grid-template-columns:1fr} .wrap{padding:28px 18px 50px} h1{font-size:27px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">ClipForge · portable build</div>
+  <h1>Home PC <em>install &amp; repair</em> guide</h1>
+  <p class="sub">Everything you need to move ClipForge from the office PC to your home computer — and to fix it yourself if it misbehaves. No installer, no registry, no services.</p>
+</header>
+
+<h2><span>1</span>Before you start</h2>
+<div class="cards">
+  <div class="card"><b>Windows</b><span>10 or 11, 64-bit</span></div>
+  <div class="card"><b>Node.js</b><span>LTS from nodejs.org — or AutoClaw's bundled Node</span></div>
+  <div class="card"><b>Disk</b><span>~400 MB app + 1.1 GB per hour at 720p</span></div>
+</div>
+<p>FFmpeg, FFprobe and yt-dlp are already inside <code>tools\</code>. Do not download them again — that is the whole point of the portable build.</p>
+
+<h2><span>2</span>Move the folder</h2>
+<ul>
+  <li><b>USB / external drive</b> — copy the whole <code>ClipForge-portable</code> folder. Most reliable.</li>
+  <li><b>Cloud</b> — upload <code>ClipForge-portable.zip</code> (151 MB), download at home, extract.</li>
+  <li><b>LAN share</b> — <code>\\OFFICE-PC\Share\ClipForge-portable</code>, same network only.</li>
+</ul>
+<p>Put it at <b><code>C:\ClipForge</code></b>. Do not put it inside OneDrive, Dropbox or Google Drive — sync clients lock files mid-recording and cause stutter.</p>
+
+<h2><span>3</span>Install Node.js</h2>
+<ol class="steps">
+  <li>Open <b>nodejs.org</b> and download the <b>LTS Windows installer (x64)</b>.</li>
+  <li>Run it: Next → accept licence → Next → Install. Approve the UAC prompt.</li>
+  <li>Open Command Prompt and type <code>node -v</code>. You should see <code>v22.x.x</code> or newer.</li>
+</ol>
+<div class="note">If <code>node -v</code> says “not recognized”, close and reopen the terminal — PATH only refreshes in new windows. If it still fails, rerun the installer and choose “Add to PATH”.<br><br><b>Already have AutoClaw?</b> ClipForge's launcher falls back to <code>C:\Program Files\AutoClaw\resources\node\node.exe</code>, so it runs even when Node is not installed system-wide. Installing Node LTS yourself is still the more durable choice.</div>
+
+<h2><span>4</span>First launch</h2>
+<ol class="steps">
+  <li>Open <code>C:\ClipForge</code> and double-click <b>ClipForge.exe</b>.</li>
+  <li>If Windows shows <i>“Windows protected your PC”</i> → <b>More info → Run anyway</b>. The launcher is a small unsigned .NET program; that is all the warning means.</li>
+  <li>If the firewall asks → <b>Allow access</b>. Only needed for phone access.</li>
+  <li>Your browser opens <code>http://localhost:4310</code>.</li>
+</ol>
+<p>If nothing opens, run <b>Start ClipForge.bat</b> instead — it keeps a console window visible so you can read the error.</p>
+
+<h2><span>5</span>Confirm it works</h2>
+<p>Double-click <b>Diagnose.bat</b>. It prints Node, tool versions, port state, API health and free disk on one screen. That output is all anyone needs to help you.</p>
+<table>
+  <tr><th>Check</th><th>How</th><th>Expected</th></tr>
+  <tr><td>Node</td><td><code>node -v</code></td><td>v18 or newer</td></tr>
+  <tr><td>yt-dlp</td><td><code>tools\yt-dlp.exe --version</code></td><td>a date-like version</td></tr>
+  <tr><td>FFmpeg</td><td><code>tools\ffmpeg.exe -version</code></td><td>“ffmpeg version N-…”</td></tr>
+  <tr><td>UI</td><td>open <code>localhost:4310</code></td><td>ClipForge loads</td></tr>
+  <tr><td>Engine</td><td>Setup → <b>Run test</b></td><td>all ticks green</td></tr>
+</table>
+
+<h2><span>6</span>Phone access on the same Wi-Fi</h2>
+<ol class="steps">
+  <li>Run <b>Start ClipForge.bat</b> once.</li>
+  <li>Find the line <code>→ http://192.168.x.x:4310 (phone / LAN)</code> in the console.</li>
+  <li>Open that address on your phone → Chrome menu → <b>Add to Home screen</b>.</li>
+</ol>
+<p class="muted">If it fails: allow Node.js on <b>Private</b> networks in Windows Firewall, and make sure both devices are on the same Wi-Fi — not a guest network or mobile data.</p>
+
+<h2><span>7</span>When something goes wrong</h2>
+<table>
+  <tr><th style="width:26%">Symptom</th><th style="width:30%">Cause</th><th>Fix</th></tr>
+  <tr><td>Double-click does nothing</td><td>Node missing, or files didn’t copy fully</td><td>Run <b>Start ClipForge.bat</b> and read the error; check <code>server.js</code> exists</td></tr>
+  <tr><td>“Windows protected your PC”</td><td>Unsigned launcher</td><td>More info → Run anyway (one time)</td></tr>
+  <tr><td>“Node.js was not found”</td><td>Node not installed / not on PATH</td><td>Install Node LTS, reopen terminal</td></tr>
+  <tr><td>Browser doesn’t open</td><td>Slow start, or default browser blocked</td><td>Open <code>http://localhost:4310</code> manually</td></tr>
+  <tr><td>“Port 4310 already in use”</td><td>The app is already running</td><td>Just open the URL. Or <code>set PORT=4311 &amp;&amp; node server.js</code></td></tr>
+  <tr><td>Pill says “setup required”</td><td><code>tools\</code> missing or empty</td><td>Copy the tools folder again, or Setup → Install</td></tr>
+  <tr><td>“Sign in to confirm you’re not a bot”</td><td>YouTube wants cookies</td><td>Export <code>cookies.txt</code> → Setup → Preferences → Cookies file</td></tr>
+  <tr><td>Downloads fail instantly / 403</td><td>yt-dlp outdated</td><td>Setup → <b>Reinstall / update</b> (yt-dlp)</td></tr>
+  <tr><td>“Requested format is not available”</td><td>No matching quality on that source</td><td>Choose <b>Best available</b></td></tr>
+  <tr><td>Live capture produces nothing</td><td>Stream offline, private, or ended</td><td>Open the URL in a browser; test with 30 s first</td></tr>
+  <tr><td>Channel watcher never fires</td><td>Wrong channel URL, or stream private</td><td>Use the <code>@handle</code> form; press <b>Check</b>; confirm live in a browser</td></tr>
+  <tr><td>Recording stutters</td><td>Disk nearly full, or folder in OneDrive</td><td>Free space; move out of synced folders</td></tr>
+  <tr><td>Phone can’t connect</td><td>Firewall or different subnet</td><td>Allow Node on Private network; same Wi-Fi</td></tr>
+  <tr><td>Antivirus removed <code>yt-dlp.exe</code></td><td>False positive on downloaded binaries</td><td>Restore from quarantine; exclude <code>C:\ClipForge</code></td></tr>
+</table>
+
+<div class="note ok">
+  <b>Emergency reset — keeps your clips.</b><br>
+  Close the app, then rename <code>C:\ClipForge\data</code> to <code>data-backup</code> and start it again. ClipForge rebuilds its settings and job history. <code>clips\</code> is untouched.
+</div>
+
+<h2><span>8</span>What to tell the home AutoClaw</h2>
+<p>Give the other agent the files first, then paste one of these. It cannot see this PC or this chat.</p>
+
+<h3>To install</h3>
+<div class="prompt"><pre><code>Install the ClipForge portable app on this PC.
+Package: C:\Users\&lt;you&gt;\Downloads\ClipForge-portable.zip
+
+1. Read HOME-INSTALL-AND-FIX-GUIDE.md inside the package first.
+2. Extract to C:\ClipForge - never inside OneDrive or Dropbox.
+3. Run `node -v`. If missing or below v18, install Node.js LTS from
+   https://nodejs.org (or winget install OpenJS.NodeJS.LTS), then verify.
+4. Start C:\ClipForge\ClipForge.exe, wait 10 seconds, and check that
+   http://localhost:4310/api/status returns "ready": true.
+5. Report: Node version, port 4310 status, and any error text.
+Do not modify anything outside C:\ClipForge.</code></pre></div>
+
+<h3>To diagnose a problem</h3>
+<div class="prompt"><pre><code>ClipForge is not working on this PC. Run C:\ClipForge\Diagnose.bat and paste
+the full output. Then check:
+- whether port 4310 is listening
+- whether tools\yt-dlp.exe, tools\ffmpeg.exe, tools\ffprobe.exe exist
+- the last error shown by Start ClipForge.bat
+Do not reinstall anything until you have shown me the output.</code></pre></div>
+
+<h3>To repair without losing clips</h3>
+<div class="prompt"><pre><code>Repair ClipForge at C:\ClipForge without deleting my clips.
+1. Close the app.
+2. Back up clips\ and data\channels.json to C:\ClipForge-backup.
+3. Extract a fresh ClipForge-portable over the folder, replacing app files
+   (server.js, lib, public, launcher, ClipForge.exe, tools) but NOT clips\.
+4. Restore data\channels.json.
+5. Start it and verify /api/status ready=true.
+Tell me exactly which files you replaced.</code></pre></div>
+
+<h2><span>9</span>Maintenance &amp; backup</h2>
+<table>
+  <tr><th>Task</th><th>When</th><th>How</th></tr>
+  <tr><td>Update yt-dlp</td><td>downloads start failing</td><td>Setup → Reinstall / update</td></tr>
+  <tr><td>Back up clips</td><td>weekly</td><td>copy <code>clips\</code> anywhere</td></tr>
+  <tr><td>Check disk</td><td>monthly</td><td><b>Diagnose.bat</b> shows free space</td></tr>
+  <tr><td>Update app</td><td>new build</td><td>replace app files, keep <code>data\</code> and <code>clips\</code></td></tr>
+</table>
+<p><b>Back up only:</b> <code>clips\</code> (your work) and <code>data\channels.json</code> (your watchlist). Everything else is replaceable.</p>
+
+<h2><span>10</span>Uninstall</h2>
+<p>Close the app, delete <code>C:\ClipForge</code>, optionally uninstall Node.js from Settings → Apps. No registry keys, services or scheduled tasks are created.</p>
+
+<footer>
+  ClipForge is a local recorder. Only capture content you own or have permission to use. Respect YouTube’s and Twitch’s terms and the rights of the creators. Nothing is uploaded anywhere.
+</footer>
+
+</div>
+</body>
+</html>

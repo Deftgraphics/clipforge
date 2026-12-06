@@ -1,0 +1,14 @@
+{
+  "name": "ClipForge",
+  "short_name": "ClipForge",
+  "description": "Cut exact moments from YouTube and Twitch VODs, or record a live stream.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#08080c",
+  "theme_color": "#08080c",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

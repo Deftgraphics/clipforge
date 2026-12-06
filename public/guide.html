@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClipForge — Social Media Setup Guide</title>
+<style>
+  :root{
+    --bg:#08080d; --panel:#12121a; --panel-2:#171722; --line:#262633; --line-2:#343445;
+    --text:#ececf4; --muted:#a4a4b8; --dim:#6f6f85;
+    --pink:#ff3d6e; --violet:#7c5cff; --cyan:#22d3ee; --green:#3ddc97; --amber:#ffbf47; --red:#ff5c5c;
+    --r:14px; --max:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:
+      radial-gradient(900px 500px at 15% -10%, rgba(124,92,255,.14), transparent 60%),
+      radial-gradient(700px 400px at 95% 0%, rgba(255,61,110,.10), transparent 55%),
+      var(--bg);
+    color:var(--text); font:14px/1.65 "Segoe UI",Inter,system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:#9db4ff;text-decoration:none}
+  a:hover{text-decoration:underline}
+  code{font-family:"Cascadia Code",Consolas,monospace;font-size:.92em}
+  .top{
+    position:sticky;top:0;z-index:40;background:rgba(8,8,13,.82);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .top-in{max-width:var(--max);margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:14px}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:700;letter-spacing:-.2px}
+  .brand:hover{text-decoration:none}
+  .logo{
+    width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--pink),var(--violet));box-shadow:0 6px 22px rgba(124,92,255,.35);
+    font-size:13px;font-weight:800;color:#fff
+  }
+  .brand small{display:block;font-size:9px;letter-spacing:.18em;color:var(--dim);font-weight:600}
+  .top nav{margin-left:auto;display:flex;align-items:center;gap:8px}
+  .btn{
+    display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:9px;
+    border:1px solid var(--line-2);background:var(--panel-2);color:var(--text);font:inherit;font-size:12px;
+    font-weight:600;cursor:pointer
+  }
+  .btn:hover{background:#1d1d2a;text-decoration:none}
+  .btn.primary{background:linear-gradient(135deg,var(--pink),var(--violet));border:0}
+  .progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--pink),var(--violet),var(--cyan));z-index:60;width:0}
+  .hero{max-width:var(--max);margin:0 auto;padding:54px 22px 26px}
+  .eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--pink);font-weight:700}
+  h1{font-size:clamp(30px,4.6vw,46px);line-height:1.08;letter-spacing:-1.4px;margin:10px 0 12px}
+  h1 em{font-style:normal;background:linear-gradient(90deg,#ff7a9b,#a48cff,#5ee7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{max-width:760px;color:var(--muted);font-size:15px;margin:0}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .stat{border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:9px 13px;min-width:120px}
+  .stat b{display:block;font-size:15px;letter-spacing:-.2px}
+  .stat span{font-size:10.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em}
+  .shell{max-width:var(--max);margin:0 auto;padding:10px 22px 80px;display:grid;grid-template-columns:236px minmax(0,1fr);gap:30px;align-items:start}
+  .side{position:sticky;top:74px;border:1px solid var(--line);background:rgba(18,18,26,.72);border-radius:var(--r);padding:14px;max-height:calc(100vh - 96px);overflow:auto}
+  .side h2{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:0 0 9px}
+  .side a{display:block;padding:6px 9px;border-radius:7px;color:var(--muted);font-size:12px;border-left:2px solid transparent}
+  .side a:hover{background:var(--panel-2);color:var(--text);text-decoration:none}
+  .side a.active{background:rgba(124,92,255,.13);color:#cfc6ff;border-left-color:var(--violet)}
+  .side .group{margin-top:14px}
+  .main{min-width:0}
+  section{scroll-margin-top:82px;margin-bottom:34px}
+  h2.sec{font-size:22px;letter-spacing:-.5px;margin:0 0 6px}
+  .sub{color:var(--muted);margin:0 0 16px}
+  .panel{border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:20px 22px;margin-bottom:14px}
+  .panel h3{margin:0 0 8px;font-size:14.5px}
+  .panel p:last-child{margin-bottom:0}
+  .callout{border-radius:11px;padding:12px 14px;font-size:12.5px;margin:14px 0;border:1px solid}
+  .callout b{display:block;margin-bottom:2px}
+  .callout.warn{background:rgba(255,191,71,.07);border-color:rgba(255,191,71,.3);color:#ffd89a}
+  .callout.bad{background:rgba(255,92,92,.07);border-color:rgba(255,92,92,.3);color:#ffb1b1}
+  .callout.ok{background:rgba(61,220,151,.07);border-color:rgba(61,220,151,.28);color:#a4f0cd}
+  .callout.info{background:rgba(34,211,238,.06);border-color:rgba(34,211,238,.25);color:#a8e9f4}
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  table{border-collapse:collapse;width:100%;font-size:12px;min-width:640px}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:9.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--dim);background:var(--panel-2)}
+  tr:last-child td{border-bottom:0}
+  td b{color:var(--text)}
+  .plat{border:1px solid var(--line);background:var(--panel);border-radius:var(--r);overflow:hidden;margin-bottom:20px}
+  .plat-head{display:flex;align-items:center;gap:13px;padding:16px 20px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.02),transparent)}
+  .picon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;flex:0 0 auto}
+  .yt{background:#ff0033}.fb{background:#1877f2}.ig{background:linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7)}
+  .tt{background:#111;border:1px solid #2c2c2c;color:#25f4ee}.xx{background:#0b0b0b;border:1px solid #333}
+  .ru{background:#85c742;color:#0b1a05}.tw{background:#9146ff}
+  .plat-head h2{margin:0;font-size:17px;letter-spacing:-.3px}
+  .plat-head p{margin:2px 0 0;font-size:11px;color:var(--dim)}
+  .badge{margin-left:auto;font-size:9px;text-transform:uppercase;letter-spacing:.1em;padding:4px 8px;border-radius:999px;border:1px solid}
+  .badge.native{color:#9df3c8;border-color:rgba(61,220,151,.35);background:rgba(61,220,151,.08)}
+  .badge.assist{color:#ffd89a;border-color:rgba(255,191,71,.35);background:rgba(255,191,71,.08)}
+  .plat-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,.9fr);gap:0}
+  .plat-main{padding:18px 20px;border-right:1px solid var(--line)}
+  .plat-side{padding:18px 20px;background:rgba(255,255,255,.012)}
+  .plat h3{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin:0 0 9px}
+  .steps{margin:0;padding:0;list-style:none;counter-reset:s}
+  .steps li{position:relative;padding:0 0 12px 32px;counter-increment:s;font-size:12.8px;color:var(--muted)}
+  .steps li:last-child{padding-bottom:0}
+  .steps li::before{
+    content:counter(s);position:absolute;left:0;top:0;width:21px;height:21px;border-radius:50%;
+    display:grid;place-items:center;font-size:10px;font-weight:700;color:#cfc6ff;background:rgba(124,92,255,.14);border:1px solid rgba(124,92,255,.35)
+  }
+  .steps li b{color:var(--text);font-weight:600}
+  .fields{display:grid;gap:7px;margin:0 0 14px}
+  .field-row{display:flex;justify-content:space-between;gap:12px;font-size:11.5px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+  .field-row span{color:var(--dim)}
+  .field-row code{color:#c9d4ff;text-align:right}
+  .uri{display:flex;align-items:center;gap:6px;background:#0b0b12;border:1px solid var(--line-2);border-radius:8px;padding:7px 8px;margin:6px 0 10px}
+  .uri code{font-size:10px;color:#a9b8ff;overflow:auto;white-space:nowrap;flex:1}
+  .copy{border:1px solid var(--line-2);background:var(--panel-2);color:var(--muted);border-radius:6px;font-size:9.5px;padding:4px 7px;cursor:pointer;flex:0 0 auto}
+  .copy:hover{color:var(--text);background:#242434}
+  .official{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#9db4ff}
+  .official::after{content:"↗";font-size:10px}
+  details{border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:0;margin-bottom:9px}
+  details summary{cursor:pointer;padding:12px 15px;font-weight:600;font-size:12.5px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";color:var(--dim)}
+  details[open] summary::after{content:"−"}
+  details .body{padding:0 15px 14px;color:var(--muted);font-size:12.5px}
+  kbd{background:#1c1c28;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:5px;padding:1px 6px;font-size:10.5px;font-family:inherit}
+  .checklist{display:grid;gap:8px;padding:0;margin:0;list-style:none}
+  .checklist li{display:block;position:relative;padding-left:22px;font-size:12.5px;color:var(--muted)}
+  .checklist li::before{content:"✓";position:absolute;left:0;top:0;color:var(--green);font-weight:700}
+  .footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 0;color:var(--dim);font-size:11px}
+  .toc-toggle{display:none}
+  @media(max-width:980px){
+    .shell{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:0}
+    .side{position:relative;top:0;max-height:none;display:none}
+    .side.open{display:block}
+    .toc-toggle{display:inline-flex}
+    .plat-grid{grid-template-columns:minmax(0,1fr)}
+    .plat-main{border-right:0;border-bottom:1px solid var(--line)}
+    .hero{padding-top:34px}
+  }
+  @media(max-width:560px){
+    .top-in{padding:10px 14px}
+    .brand small{display:none}
+    .top nav a[href="/"]{display:none}
+    .top nav .btn{padding:0 10px;font-size:11px}
+    .hero{padding:26px 14px 18px}
+    .shell{padding:0 14px 60px}
+    .panel,.plat-main,.plat-side{padding:15px}
+    h1{letter-spacing:-.8px}
+    .stats{gap:7px}
+    .stat{min-width:calc(50% - 4px);flex:1}
+  }
+  @media print{
+    body{background:#fff;color:#111}
+    .top,.side,.progress,.toc-toggle,.copy,.footer{display:none!important}
+    .shell{display:block;max-width:none;padding:0}
+    .panel,.plat,details,.table-wrap{border-color:#ddd;background:#fff;break-inside:avoid}
+    .callout{background:#f7f7f7!important;color:#222!important;border-color:#ddd!important}
+    a{color:#0645ad}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><span class="logo">CF</span><span>ClipForge<small>CLIP STUDIO</small></span></a>
+    <nav>
+      <button class="btn toc-toggle" id="tocToggle" type="button">Contents</button>
+      <a class="btn" href="/">Back to app</a>
+      <a class="btn primary" href="/?view=schedule">Open Schedule</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">Setup guide · 2026</div>
+  <h1>Connect your social accounts to <em>ClipForge</em></h1>
+  <p class="lede">One guide for YouTube, Facebook, Instagram, TikTok, X, Rumble and Twitch. Each section gives you the exact console clicks, the redirect URI, the scopes, and the mistakes that waste the most time.</p>
+  <div class="stats">
+    <div class="stat"><b>7</b><span>Platforms</span></div>
+    <div class="stat"><b>10–40 min</b><span>Per platform</span></div>
+    <div class="stat"><b>Free</b><span>Except X API</span></div>
+    <div class="stat"><b>Local</b><span>Credentials stay on your PC</span></div>
+  </div>
+</div>
+
+<div class="shell">
+  <aside class="side" id="side">
+    <h2>Start here</h2>
+    <a href="#before">Before you start</a>
+    <a href="#quickstart">Quick start</a>
+    <a href="#matrix">Platform matrix</a>
+    <div class="group"><h2>Native uploads</h2></div>
+    <a href="#youtube">YouTube</a>
+    <a href="#facebook">Facebook Page</a>
+    <a href="#instagram">Instagram Reels</a>
+    <a href="#tiktok">TikTok</a>
+    <a href="#x">X (Twitter)</a>
+    <div class="group"><h2>Assisted</h2></div>
+    <a href="#rumble">Rumble</a>
+    <a href="#twitch">Twitch</a>
+    <div class="group"><h2>Reference</h2></div>
+    <a href="#specs">Content specs</a>
+    <a href="#troubleshoot">Troubleshooting</a>
+    <a href="#security">Security</a>
+  </aside>
+
+  <main class="main">
+    <section id="before">
+      <h2 class="sec">Before you start</h2>
+      <p class="sub">ClipForge talks directly to each platform from your PC. There is no ClipForge cloud account and no middleman.</p>
+      <div class="panel">
+        <ul class="checklist">
+          <li>ClipForge is running and you have at least one finished clip in <b>Library</b>.</li>
+          <li>You can log in to the platform account you want to post from.</li>
+          <li>You are the owner or an admin of that account or Page.</li>
+          <li>For TikTok: an HTTPS tunnel (Cloudflare Tunnel or ngrok) is required — TikTok rejects <code>http://</code> redirect URIs.</li>
+          <li>For X: an API plan with credits. X no longer offers a usable free posting tier.</li>
+        </ul>
+      </div>
+      <div class="callout info">
+        <b>Two ports, two builds</b>
+        The E: build runs on <code>localhost:4310</code>; the portable G: build runs on <code>localhost:4311</code>. Every redirect URI must use the same port as the build you are connecting from. This page substitutes the correct port automatically.
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <h2 class="sec">Quick start</h2>
+      <p class="sub">The same four steps for every native platform.</p>
+      <div class="panel">
+        <ol class="steps">
+          <li><b>Create the developer app</b> in the platform console and enable its upload/publishing product.</li>
+          <li><b>Register the redirect URI</b> shown below (and in ClipForge) exactly — same scheme, host, port, path, no trailing slash.</li>
+          <li><b>Paste the keys</b> into <b>Schedule → API settings</b>, press <b>Save credentials</b>, then <b>Connect</b> on the platform card.</li>
+          <li><b>Approve access</b>, confirm the account shows <b>Connected</b>, then queue a test post from Library → <b>Schedule</b>.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="matrix">
+      <h2 class="sec">Platform matrix</h2>
+      <p class="sub">Pick the easiest platform first, then work down.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Platform</th><th>Method</th><th>Setup</th><th>Cost</th><th>Main blocker</th></tr></thead>
+          <tbody>
+            <tr><td><b>YouTube</b></td><td>Native upload</td><td>10–15 min</td><td>Free</td><td>Google Cloud project + OAuth consent</td></tr>
+            <tr><td><b>Facebook Page</b></td><td>Native upload</td><td>15–20 min</td><td>Free</td><td>A Page (personal profiles cannot post via API)</td></tr>
+            <tr><td><b>Instagram Reels</b></td><td>Native upload</td><td>20–30 min</td><td>Free</td><td>Business account linked to a Page + public video URL</td></tr>
+            <tr><td><b>TikTok</b></td><td>Native upload</td><td>30–60 min</td><td>Free</td><td>HTTPS redirect + app audit for public posts</td></tr>
+            <tr><td><b>X (Twitter)</b></td><td>Native upload</td><td>10–15 min</td><td>Paid credits</td><td>API plan and write permissions</td></tr>
+            <tr><td><b>Rumble</b></td><td>Assisted</td><td>2 min</td><td>Free</td><td>No public upload API — manual upload page</td></tr>
+            <tr><td><b>Twitch</b></td><td>Not supported</td><td>—</td><td>—</td><td>Twitch has no video upload API; live only</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="plat" id="youtube">
+      <div class="plat-head">
+        <div class="picon yt">YT</div>
+        <div><h2>YouTube</h2><p>Native upload · Shorts or regular video · 10–15 min</p></div>
+        <span class="badge native">Native</span>
+      </div>
+      <div class="plat-grid">
+        <div class="plat-main">
+          <h3>Steps</h3>
+          <ol class="steps">
+            <li>Open <b>console.cloud.google.com</b> and create a project named <b>ClipForge</b>.</li>
+            <li>Go to <b>APIs &amp; Services → Library</b>, search <b>YouTube Data API v3</b>, and press <b>Enable</b>.</li>
+            <li>Open <b>OAuth consent screen</b>: choose <b>External</b>, fill the app name and support email, and add your Google account under <b>Test users</b>.</li>
+            <li>Go to <b>Credentials → Create credentials → OAuth client ID</b>. Application type: <b>Web application</b>.</li>
+            <li>Under <b>Authorized redirect URIs</b>, add the URI from the panel on the right — exactly.</li>
+            <li>Copy the <b>Client ID</b> and <b>Client secret</b> into ClipForge → <b>Schedule → API settings → YouTube</b>. Save.</li>
+            <li>Press <b>Connect YouTube</b>, choose the channel, and approve the upload permission.</li>
+          </ol>
+        </div>
+        <aside class="plat-side">
+          <h3>ClipForge fields</h3>
+          <div class="fields">
+            <div class="field-row"><span>Client ID</span><code>OAuth client ID</code></div>
+            <div class="field-row"><span>Client secret</span><code>OAuth client secret</code></div>
+          </div>
+          <h3>Redirect URI</h3>
+          <div class="uri"><code>http://localhost:4310/api/schedule/callback/youtube</code><button class="copy" data-copy>Copy</button></div>
+          <h3>Scopes used</h3>
+          <p style="font-size:11px;color:var(--dim);margin:0 0 10px">youtube.upload<br>youtube.readonly</p>
+          <a class="official" href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Google Cloud Console</a>
+        </aside>
+      </div>
+      <div class="plat-main" style="border-top:1px solid var(--line);border-right:0">
+        <div class="callout warn"><b>Testing mode expires in 7 days</b>Google issues a 7-day refresh token while the OAuth consent screen is in <b>Testing</b>. Reconnect weekly, or publish the app (verification may be required) for a permanent token.</div>
+        <div class="callout info"><b>Quota: about 6 uploads per day</b>The YouTube Data API gives 10,000 units/day; one upload costs ~1,600 units. Shorts count as uploads. Quota resets at midnight Pacific.</div>
+      </div>
+    </section>
+
+    <section class="plat" id="facebook">
+      <div class="plat-head">
+        <div class="picon fb">f</div>
+        <div><h2>Facebook Page</h2><p>Native upload · Page videos and Reels · 15–20 min</p></div>
+        <span class="badge native">Native</span>
+      </div>
+      <div class="plat-grid">
+        <div class="plat-main">
+          <h3>Steps</h3>
+          <ol class="steps">
+            <li>Create the Page you will post to (personal profiles cannot be posted to through the API).</li>
+            <li>Open <b>developers.facebook.com/apps</b> → <b>Create app</b> → type <b>Business</b>.</li>
+            <li>Add the product <b>Facebook Login for Web</b>.</li>
+            <li>In <b>App settings → Basic</b>, copy the <b>App ID</b> and <b>App secret</b>.</li>
+            <li>In <b>Facebook Login → Settings</b>, add the redirect URI from the right panel under <b>Valid OAuth Redirect URIs</b>.</li>
+            <li>Under <b>App roles</b>, add yourself as <b>Administrator</b> or <b>Tester</b> (required while the app is in Development mode).</li>
+            <li>Paste the App ID and secret into ClipForge → API settings, save, then press <b>Connect Facebook Page</b> and grant Page access.</li>
+          </ol>
+        </div>
+        <aside class="plat-side">
+          <h3>ClipForge fields</h3>
+          <div class="fields">
+            <div class="field-row"><span>App ID</span><code>Meta app ID</code></div>
+            <div class="field-row"><span>App secret</span><code>Meta app secret</code></div>
+          </div>
+          <h3>Redirect URI</h3>
+          <div class="uri"><code>http://localhost:4310/api/schedule/callback/facebook</code><button class="copy" data-copy>Copy</button></div>
+          <h3>Scopes used</h3>
+          <p style="font-size:11px;color:var(--dim);margin:0 0 10px">pages_show_list · pages_read_engagement<br>pages_manage_posts · business_management</p>
+          <a class="official" href="https://developers.facebook.com/apps/" target="_blank" rel="noopener">Meta for Developers</a>
+        </aside>
+      </div>
+      <div class="plat-main" style="border-top:1px solid var(--line);border-right:0">
+        <div class="callout warn"><b>Development mode only works for app roles</b>While the app is unpublished, only admins/testers can authorize it. For your own Page that is fine. Going Live requires App Review for the Page permissions.</div>
+      </div>
+    </section>
+
+    <section class="plat" id="instagram">
+      <div class="plat-head">
+        <div class="picon ig">IG</div>
+        <div><h2>Instagram Reels</h2><p>Native upload · Business/Creator account · 20–30 min</p></div>
+        <span class="badge native">Native</span>
+      </div>
+      <div class="plat-grid">
+        <div class="plat-main">
+          <h3>Prerequisites</h3>
+          <ol class="steps">
+            <li>Switch the Instagram account to <b>Professional</b> (Business or Creator).</li>
+            <li>Link it to a <b>Facebook Page</b> you manage in <b>Meta Business Suite</b>.</li>
+            <li>Use the same Meta app as Facebook, or enter a separate App ID/secret for Instagram.</li>
+          </ol>
+          <h3 style="margin-top:16px">Steps</h3>
+          <ol class="steps">
+            <li>In the Meta app, add <b>Instagram Graph API</b> and <b>Facebook Login for Web</b>.</li>
+            <li>Add the Instagram redirect URI from the right panel.</li>
+            <li>Request permissions <b>instagram_basic</b> and <b>instagram_content_publish</b> plus the Page permissions.</li>
+            <li>Paste the app credentials in ClipForge, save, then <b>Connect Instagram</b>. Pick the Page that owns the IG account.</li>
+            <li>Set <b>Public media base URL</b> to an HTTPS folder that serves the same files as your <code>clips\</code> folder, e.g. <code>https://yoursite.com/clips</code>.</li>
+            <li>Queue a test Reel. Instagram downloads the video from that URL before publishing.</li>
+          </ol>
+        </div>
+        <aside class="plat-side">
+          <h3>ClipForge fields</h3>
+          <div class="fields">
+            <div class="field-row"><span>App ID</span><code>blank = use Facebook app</code></div>
+            <div class="field-row"><span>App secret</span><code>blank = use Facebook app</code></div>
+          </div>
+          <h3>Redirect URI</h3>
+          <div class="uri"><code>http://localhost:4310/api/schedule/callback/instagram</code><button class="copy" data-copy>Copy</button></div>
+          <h3>Public media URL</h3>
+          <p style="font-size:11px;color:var(--dim);margin:0 0 10px">Required. Must be publicly reachable over HTTPS and serve the exact filename ClipForge posts.</p>
+          <a class="official" href="https://developers.facebook.com/docs/instagram-platform/content-publishing" target="_blank" rel="noopener">Instagram publishing docs</a>
+        </aside>
+      </div>
+      <div class="plat-main" style="border-top:1px solid var(--line);border-right:0">
+        <div class="callout bad"><b>Local files cannot be uploaded directly</b>Instagram's API only accepts a <code>video_url</code> it can fetch. A localhost URL will not work. Host the clips folder on your website, S3/R2, or any public HTTPS host and point <b>Public media base URL</b> at it.</div>
+        <div class="callout info"><b>Reels specs</b>9:16, MP4 H.264 + AAC, 3 seconds to 15 minutes, up to 1 GB. Caption limit 2,200 characters.</div>
+      </div>
+    </section>
+
+    <section class="plat" id="tiktok">
+      <div class="plat-head">
+        <div class="picon tt">TT</div>
+        <div><h2>TikTok</h2><p>Native upload · Content Posting API · 30–60 min</p></div>
+        <span class="badge native">Native</span>
+      </div>
+      <div class="plat-grid">
+        <div class="plat-main">
+          <h3>Steps</h3>
+          <ol class="steps">
+            <li>Open <b>developers.tiktok.com</b> → <b>Manage apps</b> → <b>Create app</b>.</li>
+            <li>Add <b>Login Kit</b> and <b>Content Posting API</b> to the app.</li>
+            <li>Start an HTTPS tunnel to ClipForge, e.g. <code>cloudflared tunnel --url http://localhost:4310</code>.</li>
+            <li>In ClipForge → API settings, set <b>Public OAuth base URL</b> to the tunnel URL (no trailing slash). Save.</li>
+            <li>Copy the redirect URI shown under TikTok into the app's <b>Redirect URI</b> field. It must start with <code>https://</code>.</li>
+            <li>Copy the <b>Client key</b> and <b>Client secret</b> into ClipForge, save, then <b>Connect TikTok</b>.</li>
+            <li>Submit the app for <b>Content Posting API audit</b>. Until approved, posts are restricted to private/self-only.</li>
+          </ol>
+        </div>
+        <aside class="plat-side">
+          <h3>ClipForge fields</h3>
+          <div class="fields">
+            <div class="field-row"><span>Client key</span><code>TikTok app key</code></div>
+            <div class="field-row"><span>Client secret</span><code>TikTok app secret</code></div>
+          </div>
+          <h3>Redirect URI</h3>
+          <div class="uri"><code>https://YOUR-TUNNEL/api/schedule/callback/tiktok</code><button class="copy" data-copy>Copy</button></div>
+          <h3>Scopes used</h3>
+          <p style="font-size:11px;color:var(--dim);margin:0 0 10px">user.info.basic · video.publish<br>video.upload</p>
+          <a class="official" href="https://developers.tiktok.com/apps/" target="_blank" rel="noopener">TikTok Developer Portal</a>
+        </aside>
+      </div>
+      <div class="plat-main" style="border-top:1px solid var(--line);border-right:0">
+        <div class="callout bad"><b>TikTok rejects http:// redirect URIs</b>This is why ClipForge has a separate <b>Public OAuth base URL</b>. A Cloudflare quick tunnel is free; keep it running while you connect. The tunnel only needs to be alive for the OAuth callback — posting uses the saved token.</div>
+        <div class="callout warn"><b>Unaudited apps post privately</b>Until TikTok approves your Content Posting API audit, every post is forced to private/self-only. That is a TikTok restriction, not a ClipForge bug.</div>
+      </div>
+    </section>
+
+    <section class="plat" id="x">
+      <div class="plat-head">
+        <div class="picon xx">X</div>
+        <div><h2>X (Twitter)</h2><p>Native upload · OAuth 2.0 · 10–15 min</p></div>
+        <span class="badge native">Native</span>
+      </div>
+      <div class="plat-grid">
+        <div class="plat-main">
+          <h3>Steps</h3>
+          <ol class="steps">
+            <li>Open <b>developer.x.com</b> and create a Project and App.</li>
+            <li>In <b>User authentication settings</b>, enable <b>OAuth 2.0</b>, type <b>Web App</b>.</li>
+            <li>Add the redirect URI from the right panel. Use the HTTPS tunnel URI if X rejects localhost.</li>
+            <li>Enable scopes <b>tweet.read</b>, <b>tweet.write</b>, <b>users.read</b>, <b>media.write</b>, <b>offline.access</b>.</li>
+            <li>Copy the <b>Client ID</b> (and secret if your app is confidential) into ClipForge → API settings. Save, then <b>Connect X</b>.</li>
+            <li>Make sure the account has API credits — X posting is pay-per-use.</li>
+          </ol>
+        </div>
+        <aside class="plat-side">
+          <h3>ClipForge fields</h3>
+          <div class="fields">
+            <div class="field-row"><span>Client ID</span><code>OAuth 2.0 client ID</code></div>
+            <div class="field-row"><span>Client secret</span><code>optional for public client</code></div>
+          </div>
+          <h3>Redirect URI</h3>
+          <div class="uri"><code>http://localhost:4310/api/schedule/callback/x</code><button class="copy" data-copy>Copy</button></div>
+          <h3>Scopes used</h3>
+          <p style="font-size:11px;color:var(--dim);margin:0 0 10px">tweet.read · tweet.write · users.read<br>media.write · offline.access</p>
+          <a class="official" href="https://developer.x.com/en/portal/dashboard" target="_blank" rel="noopener">X Developer Portal</a>
+        </aside>
+      </div>
+      <div class="plat-main" style="border-top:1px solid var(--line);border-right:0">
+        <div class="callout warn"><b>X is no longer free for posting</b>The old ~500-posts/month free tier is gone. X now uses pay-per-use credits. Check current pricing before connecting.</div>
+        <div class="callout info"><b>Text limit</b>ClipForge truncates the caption to 280 characters for X. Video limit is about 512 MB / 2 min 20 s on standard accounts.</div>
+      </div>
+    </section>
+
+    <section class="plat" id="rumble">
+      <div class="plat-head">
+        <div class="picon ru">R</div>
+        <div><h2>Rumble</h2><p>Assisted upload · no public API · 2 min</p></div>
+        <span class="badge assist">Assisted</span>
+      </div>
+      <div class="plat-grid">
+        <div class="plat-main">
+          <h3>How it works</h3>
+          <ol class="steps">
+            <li>Create and verify a Rumble account.</li>
+            <li>Queue a post with <b>Rumble</b> ticked. ClipForge records it as <b>Manual</b>.</li>
+            <li>When it is due, open the queue row and press <b>Open upload</b>.</li>
+            <li>Choose the rendered file from your <code>clips\</code> folder, paste the caption with <b>Copy caption</b>, and publish on Rumble.</li>
+          </ol>
+        </div>
+        <aside class="plat-side">
+          <h3>Why manual</h3>
+          <p style="font-size:12px;color:var(--muted);margin:0 0 12px">Rumble does not offer a public video-upload API. Any tool claiming automatic Rumble posting is either using browser automation or a private partnership.</p>
+          <a class="official" href="https://rumble.com/upload.php" target="_blank" rel="noopener">Rumble upload page</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="plat" id="twitch">
+      <div class="plat-head">
+        <div class="picon tw">T</div>
+        <div><h2>Twitch</h2><p>Not supported for uploads · live only</p></div>
+        <span class="badge assist">Assisted</span>
+      </div>
+      <div class="plat-grid">
+        <div class="plat-main">
+          <h3>What is possible</h3>
+          <ol class="steps">
+            <li>Twitch has no API for uploading VODs or clips as new videos.</li>
+            <li>To publish to Twitch you must <b>go live</b> with OBS or Twitch Studio.</li>
+            <li>ClipForge can still queue a Twitch target as a reminder: it copies the caption and opens your Twitch dashboard.</li>
+            <li>For recorded content, export to YouTube, TikTok, Instagram or X instead.</li>
+          </ol>
+        </div>
+        <aside class="plat-side">
+          <h3>Why it is blocked</h3>
+          <p style="font-size:12px;color:var(--muted);margin:0 0 12px">Twitch's public API covers streams, clips, chat and metadata — not video upload. There is no endpoint to publish a file.</p>
+          <a class="official" href="https://dashboard.twitch.tv" target="_blank" rel="noopener">Twitch dashboard</a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="specs">
+      <h2 class="sec">Content specs</h2>
+      <p class="sub">ClipForge exports 1080×1920 by default. These are the safe limits to target.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Platform</th><th>Aspect</th><th>Length</th><th>Caption</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td><b>YouTube Shorts</b></td><td>9:16</td><td>≤ 3 min</td><td>5,000 chars</td><td>Add #Shorts; vertical 1080×1920</td></tr>
+            <tr><td><b>YouTube</b></td><td>16:9</td><td>Any</td><td>5,000 chars</td><td>Title ≤ 100 chars</td></tr>
+            <tr><td><b>Facebook</b></td><td>9:16 or 16:9</td><td>Up to 240 min</td><td>5,000 chars</td><td>Page posts only</td></tr>
+            <tr><td><b>Instagram Reels</b></td><td>9:16</td><td>3 s – 15 min</td><td>2,200 chars</td><td>Public URL required; ≤ 1 GB</td></tr>
+            <tr><td><b>TikTok</b></td><td>9:16</td><td>3 s – 10 min</td><td>2,200 chars</td><td>Audit required for public posts</td></tr>
+            <tr><td><b>X</b></td><td>16:9 / 1:1</td><td>≤ 2 min 20 s</td><td>280 chars</td><td>≤ 512 MB; paid API</td></tr>
+            <tr><td><b>Rumble</b></td><td>16:9</td><td>No hard limit</td><td>—</td><td>Manual upload</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout info" style="margin-top:12px"><b>Limits change</b>Platforms revise specs regularly. ClipForge validates the obvious cases, but the platform is the final judge — if a post is rejected, check its current help centre.</div>
+    </section>
+
+    <section id="troubleshoot">
+      <h2 class="sec">Troubleshooting</h2>
+      <p class="sub">The errors that account for almost every failed connection.</p>
+
+      <details><summary>redirect_uri_mismatch</summary><div class="body">The URI in the platform console does not exactly match the one ClipForge sends. Check scheme (<code>http</code> vs <code>https</code>), host (<code>localhost</code> vs <code>127.0.0.1</code>), port (4310 vs 4311), path, and trailing slash. Copy it from ClipForge's API settings rather than typing it.</div></details>
+      <details><summary>invalid_client / unauthorized_client</summary><div class="body">Wrong client ID or secret, or the OAuth client type is not “Web application”. Re-copy both values; do not include spaces. For Google, confirm the YouTube Data API is enabled in the same project as the client.</div></details>
+      <details><summary>Facebook: “App not active” or “URL blocked”</summary><div class="body">The Meta app is in Development mode and your account is not an app Admin/Tester, or the redirect URI is missing from Facebook Login → Settings. Add your role and the exact URI, then reconnect.</div></details>
+      <details><summary>Instagram: “No Instagram Business account linked”</summary><div class="body">Convert the IG account to Business/Creator and link it to the Facebook Page in Meta Business Suite. Then reconnect — ClipForge reads the Page's <code>instagram_business_account</code> field.</div></details>
+      <details><summary>Instagram: “could not reach the video URL”</summary><div class="body">The public base URL is wrong, the file is not hosted there, the host blocks Meta's crawler, or the URL is HTTP. Open the exact URL in a private browser window; it must download the MP4 without a login.</div></details>
+      <details><summary>TikTok: redirect URI error / code 10006</summary><div class="body">TikTok requires an absolute <code>https://</code> URI. Set <b>Public OAuth base URL</b> to your tunnel, save, copy the new redirect URI into TikTok, and make sure the tunnel is running during the connect step.</div></details>
+      <details><summary>TikTok: posts are private only</summary><div class="body">The app has not passed the Content Posting API audit. Unaudited apps can only publish self-only. Submit the app for audit in the TikTok developer portal.</div></details>
+      <details><summary>YouTube: quota exceeded</summary><div class="body">The project hit its 10,000-unit daily quota (about six uploads). Wait for the midnight Pacific reset, request a quota increase, or use a second Google Cloud project with its own OAuth client.</div></details>
+      <details><summary>YouTube: invalid_grant after a week</summary><div class="body">The OAuth consent screen is in Testing, so Google expires refresh tokens after 7 days. Reconnect, or publish the app for a non-expiring token.</div></details>
+      <details><summary>X: 403 Forbidden</summary><div class="body">The app lacks <code>tweet.write</code>/<code>media.write</code>, the token was issued before those scopes were added, or the account has no API credits. Remove the app from the X account, reconnect, and check the developer plan.</div></details>
+      <details><summary>Post stays “Scheduled” forever</summary><div class="body">ClipForge must be running for the queue to fire; it checks every 15 seconds. Confirm the scheduled time is in the future in your local timezone, and that the clip still exists in <code>clips\</code>.</div></details>
+      <details><summary>Account shows “Disconnected” after moving PCs</summary><div class="body">Tokens live in <code>data\schedule.json</code>. If you copied only the app files, reconnect. If you copied the data folder, make sure the portable build's port matches the redirect URI you registered (4311 vs 4310).</div></details>
+    </section>
+
+    <section id="security">
+      <h2 class="sec">Security and revocation</h2>
+      <div class="panel">
+        <ul class="checklist">
+          <li>Credentials and tokens are stored locally in <code>data\schedule.json</code> in plain text. Treat the PC and SSD as sensitive.</li>
+          <li>ClipForge never sends credentials anywhere except the platform's own OAuth and upload endpoints.</li>
+          <li>Revoke access at any time from the platform: Google Account → Security → Third-party access; Facebook → Business Integrations; TikTok → Settings → Authorized apps; X → Connected apps.</li>
+          <li>For TikTok, stop the tunnel when you are not connecting. The saved token continues to work for posting.</li>
+          <li>Do not share the <code>data</code> folder or the SSD with anyone you would not give your channel access to.</li>
+          <li>Back up <code>data\schedule.json</code> if you want to keep connections after reinstalling; delete it to reset all connections.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="footer">
+      ClipForge · Social Media Setup Guide · <a href="/guide.md" download>Download Markdown</a> · Updated November 2026. Platform consoles change; if a label has moved, look for the same concept (OAuth client, redirect URI, scopes).
+    </div>
+  </main>
+</div>
+
+<script>
+(function(){
+  const actualPort = location.port || '4310';
+  document.querySelectorAll('.uri code').forEach((el) => {
+    let text = el.textContent;
+    if (text.includes('localhost:4310') && actualPort !== '4310') text = text.replace('localhost:4310', 'localhost:' + actualPort);
+    el.textContent = text;
+  });
+
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const code = btn.closest('.uri')?.querySelector('code');
+      if (!code) return;
+      const text = code.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); ta.remove();
+      }
+      const prev = btn.textContent;
+      btn.textContent = 'Copied';
+      setTimeout(() => { btn.textContent = prev; }, 1400);
+    });
+  });
+
+  const side = document.getElementById('side');
+  document.getElementById('tocToggle')?.addEventListener('click', () => side.classList.toggle('open'));
+  side.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => side.classList.remove('open')));
+
+  const links = Array.from(side.querySelectorAll('a[href^="#"]'));
+  const sections = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      links.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id));
+    });
+  }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+  sections.forEach((s) => observer.observe(s));
+
+  const bar = document.getElementById('progress');
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

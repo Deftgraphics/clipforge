@@ -1,0 +1,965 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ClipForge — YouTube &amp; Twitch clip studio</title>
+<meta name="description" content="Cut exact moments from YouTube and Twitch VODs, or record a live stream for a fixed length.">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css?v=6">
+</head>
+<body>
+<div class="ambient"></div>
+
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="#" data-view="new">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="6.5" cy="6.5" r="2.6" stroke="currentColor" stroke-width="1.7"/>
+          <circle cx="6.5" cy="17.5" r="2.6" stroke="currentColor" stroke-width="1.7"/>
+          <path d="M8.8 8.3 20 18M8.8 15.7 20 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-text"><strong>ClipForge</strong><small>clip studio</small></span>
+    </a>
+
+    <nav class="nav">
+      <button class="nav-item active" data-view="new">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h9M4 12h6M4 17h9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M16 7.5 20 12l-4 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>New clip</span>
+      </button>
+      <button class="nav-item" data-view="live">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M6.6 6.6a7.6 7.6 0 0 0 0 10.8M17.4 6.6a7.6 7.6 0 0 1 0 10.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span>Live recorder</span>
+      </button>
+      <button class="nav-item" data-view="shorts">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="6.5" y="3" width="11" height="18" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="m10 9 4 2.5-4 2.5z" fill="currentColor"/><path d="M9 18h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span>Shorts</span>
+      </button>
+      <button class="nav-item" data-view="channels">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="6.5" width="17" height="12" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="m10 10 4.5 2.5L10 15z" fill="currentColor"/><path d="M7 3.5h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span>Channels</span>
+        <span class="badge" id="chBadge">0</span>
+      </button>
+      <button class="nav-item" data-view="library">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4.5" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="4.5" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.7"/><rect x="3.5" y="14.5" width="7" height="5" rx="1.6" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="14.5" width="7" height="5" rx="1.6" stroke="currentColor" stroke-width="1.7"/></svg>
+        <span>Library</span>
+        <span class="badge" id="libBadge">0</span>
+      </button>
+      <button class="nav-item" data-view="schedule">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15.5" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M8 3v4M16 3v4M3.5 10h17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m9 14 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Schedule</span>
+        <span class="badge hidden" id="schedBadge">0</span>
+      </button>
+      <button class="nav-item" data-view="queue">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h11M4 12h11M4 18h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M18 9v7M14.5 12.5 18 9l3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Queue</span>
+        <span class="badge" id="queueBadge">0</span>
+      </button>
+      <button class="nav-item" data-view="setup">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-2.87 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 2.6 15a1.7 1.7 0 0 0-1.6-1H1a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 2.6 8.6a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 7 4.6h.09A1.7 1.7 0 0 0 8.1 3V2.9a2 2 0 1 1 4 0V3a1.7 1.7 0 0 0 2.87 1.2 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 8.6v.09A1.7 1.7 0 0 0 21 9.7h.1a2 2 0 1 1 0 4H21a1.7 1.7 0 0 0-1.6 1.3z" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span>Setup</span>
+        <span class="badge warn" id="setupBadge">!</span>
+      </button>
+    </nav>
+
+    <div class="side-section">
+      <div class="side-head"><span>Activity</span><button class="link" id="clearDone">clear</button></div>
+      <div class="mini-queue" id="miniQueue">
+        <div class="empty-mini">No jobs yet.</div>
+      </div>
+    </div>
+
+    <div class="side-foot">
+      <div class="tool-line"><span class="dot" id="toolDot"></span><span id="toolText">Checking engine…</span></div>
+      <div class="storage-line"><span id="storageText">0 clips · 0 B</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumbs"><span id="crumbMain">New clip</span><span class="sep">/</span><span class="muted" id="crumbSub">YouTube · Twitch</span></div>
+      <div class="top-actions">
+        <span class="pill" id="enginePill"><i></i> engine checking</span>
+        <button class="icon-btn" id="refreshBtn" title="Refresh">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M20 11a8 8 0 1 0-2.3 6.4M20 5v6h-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="scroller">
+      <!-- ============ NEW CLIP ============ -->
+      <section class="view active" id="view-new">
+        <div class="hero">
+          <div class="hero-kicker">exact cuts · no timeline scrubbing</div>
+          <h1>Cut any moment.<br><em>Down to the second.</em></h1>
+          <p class="hero-sub">Paste a YouTube or Twitch link. Give it a start time and a length — ClipForge downloads only that range and hands you a clean file.</p>
+
+          <div class="url-row">
+            <div class="url-field" id="urlField">
+              <span class="plat-badge" id="urlPlat"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M8.6 12h6.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+              <input id="urlInput" type="url" spellcheck="false" autocomplete="off"
+                     placeholder="https://www.youtube.com/watch?v=…   ·   https://www.twitch.tv/videos/…">
+              <button class="clear-btn hidden" id="clearUrl" title="Clear">×</button>
+            </div>
+            <button class="btn primary" id="fetchBtn">Fetch source</button>
+          </div>
+          <div class="hero-hint">YouTube videos · YouTube past live streams · Twitch VODs · Twitch highlights</div>
+        </div>
+
+        <div class="source-card hidden" id="sourceCard">
+          <div class="poster" id="poster">
+            <img id="posterImg" alt="" referrerpolicy="no-referrer">
+            <div class="poster-ph" id="posterPh"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z" stroke="currentColor" stroke-width="1.5"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></div>
+            <span class="live-tag hidden" id="liveTag"><i></i> LIVE</span>
+            <span class="dur-tag" id="durTag">—</span>
+          </div>
+          <div class="source-meta">
+            <div class="source-top">
+              <span class="chip" id="srcPlatform">—</span>
+              <span class="chip ghosty" id="srcUploader">—</span>
+            </div>
+            <h2 id="srcTitle">—</h2>
+            <div class="source-facts" id="srcFacts"></div>
+          </div>
+          <button class="icon-btn" id="changeSrc" title="Change source">×</button>
+        </div>
+
+        <div class="panel hidden" id="clipPanel">
+          <div class="panel-head">
+            <div>
+              <h2>Clips to create</h2>
+              <p class="panel-sub" id="clipPanelSub">Pick exact times by hand, or generate a batch from a clip count and length.</p>
+            </div>
+            <div class="segmented" id="clipMode" role="tablist">
+              <button data-mode="manual" class="active" role="tab">Manual ranges</button>
+              <button data-mode="auto" role="tab">Auto · count + length</button>
+            </div>
+          </div>
+
+          <div id="manualWrap">
+            <div class="seg-toolbar">
+              <span class="seg-toolbar-label">Exact ranges</span>
+              <div class="seg-toolbar-actions">
+                <button class="btn ghost sm" id="bulkToggle">Paste a list</button>
+                <button class="btn ghost sm" id="addSegBtn">+ Add range</button>
+              </div>
+            </div>
+            <div class="seg-head">
+              <span>#</span><span>Start</span><span>Length</span><span>End</span><span></span>
+            </div>
+            <div id="segments" class="segments"></div>
+
+            <div class="bulk hidden" id="bulkWrap">
+              <textarea id="bulkText" spellcheck="false" placeholder="00:12:30 00:00:45&#10;00:20:00-00:20:30&#10;01:02:03 +00:01:30"></textarea>
+              <div class="bulk-foot">
+                <span>One per line — <code>start length</code>, <code>start-end</code>, or <code>start +length</code>. Accepts <code>mm:ss</code> and <code>hh:mm:ss</code>.</span>
+                <button class="btn sm" id="bulkApply">Apply list</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="autoWrap" class="hidden">
+            <div class="auto-grid">
+              <label class="field">
+                <span>Number of clips</span>
+                <div class="stepper">
+                  <button type="button" data-step="-1" aria-label="Fewer clips">âˆ’</button>
+                  <input id="autoCount" value="5" inputmode="numeric" spellcheck="false" aria-label="Number of clips">
+                  <button type="button" data-step="1" aria-label="More clips">+</button>
+                </div>
+              </label>
+              <label class="field">
+                <span>Length per clip</span>
+                <input id="autoLength" value="00:00:30" spellcheck="false" placeholder="00:00:30">
+              </label>
+              <label class="field">
+                <span>Where from</span>
+                <select id="autoLayout">
+                  <option value="even">Evenly across the source</option>
+                  <option value="sequential">Back-to-back from start</option>
+                  <option value="random">Random moments</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Start after <em>optional</em></span>
+                <input id="autoStart" value="00:00:00" spellcheck="false">
+              </label>
+              <label class="field hidden" id="gapField">
+                <span>Gap between clips</span>
+                <input id="autoGap" value="00:00:00" spellcheck="false">
+              </label>
+            </div>
+            <div class="auto-summary" id="autoSummary">—</div>
+            <div class="auto-list" id="autoPreview"></div>
+          </div>
+
+          <div class="timeline-wrap">
+            <div class="timeline" id="timeline"></div>
+            <div class="tl-labels"><span>0:00</span><span id="tlMid">—</span><span id="tlEnd">—</span></div>
+          </div>
+        </div>
+
+        <div class="panel hidden" id="outputPanel">
+          <div class="panel-head"><div><h2>Output</h2><p class="panel-sub">Accurate cuts are re-encoded at the cut points, so the file starts exactly where you asked.</p></div></div>
+          <div class="grid-3">
+            <label class="field">
+              <span>Quality</span>
+              <select id="quality">
+                <option value="best">Best available</option>
+                <option value="1080">1080p max</option>
+                <option value="720">720p max</option>
+                <option value="480">480p max</option>
+                <option value="360">360p max</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Format</span>
+              <select id="format">
+                <option value="mp4">MP4 (video)</option>
+                <option value="mkv">MKV (video)</option>
+                <option value="audio">MP3 (audio only)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Name prefix <em>optional</em></span>
+              <input id="prefix" placeholder="auto from title" spellcheck="false">
+            </label>
+          </div>
+          <div class="panel-foot">
+            <div class="est" id="estText">Add a range to continue</div>
+            <button class="btn primary lg" id="createBtn" disabled>Create clips</button>
+          </div>
+        </div>
+
+        <div class="panel tips">
+          <div class="tip"><span>01</span><div><strong>Fixed length</strong><p>Set <code>10:00</code> + <code>45</code> for a 45-second clip starting at ten minutes.</p></div></div>
+          <div class="tip"><span>02</span><div><strong>Batch it</strong><p>Paste a column of timestamps from your notes and get every clip in one queue run.</p></div></div>
+          <div class="tip"><span>03</span><div><strong>Auto batches</strong><p>Ask for 5 clips of 30 seconds and it spaces them evenly across the whole video.</p></div></div>
+        </div>
+      </section>
+
+      <!-- ============ LIVE ============ -->
+      <section class="view" id="view-live">
+        <div class="hero compact">
+          <div class="hero-kicker">live capture</div>
+          <h1>Record the stream<br><em>as it happens.</em></h1>
+          <p class="hero-sub">Point it at a live YouTube or Twitch URL and it records forward, producing clips while the stream is still running.</p>
+
+          <div class="url-row">
+            <div class="url-field">
+              <span class="plat-badge" id="livePlat"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
+              <input id="liveUrl" type="url" spellcheck="false" placeholder="https://www.youtube.com/watch?v=…   ·   https://www.twitch.tv/channel">
+              <button class="clear-btn hidden" id="clearLiveUrl" title="Clear">×</button>
+            </div>
+            <button class="btn ghost" id="liveFetchBtn">Check stream</button>
+          </div>
+        </div>
+
+        <div class="source-card hidden" id="liveCard">
+          <div class="poster">
+            <img id="livePoster" alt="" referrerpolicy="no-referrer">
+            <div class="poster-ph" id="livePosterPh"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z" stroke="currentColor" stroke-width="1.5"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></div>
+            <span class="live-tag" id="liveStatusTag"><i></i> LIVE</span>
+          </div>
+          <div class="source-meta">
+            <div class="source-top"><span class="chip" id="livePlatform">—</span><span class="chip ghosty" id="liveUploader">—</span></div>
+            <h2 id="liveTitle">—</h2>
+            <div class="source-facts" id="liveFacts"></div>
+          </div>
+        </div>
+
+        <div class="panel" id="livePanel">
+          <div class="panel-head"><div><h2>Capture plan</h2><p class="panel-sub">Live streams can only be captured going forward — there is no rewind buffer to pull from.</p></div></div>
+
+          <div class="mode-row" role="tablist">
+            <button class="mode active" data-mode="now" role="tab">Record now</button>
+            <button class="mode" data-mode="schedule" role="tab">Schedule a capture</button>
+          </div>
+
+          <div class="grid-2">
+            <label class="field">
+              <span>Length per clip</span>
+              <input id="liveDuration" value="00:01:00" spellcheck="false" inputmode="numeric">
+              <div class="chips" id="durChips">
+                <button data-sec="30">00:00:30</button><button data-sec="60">00:01:00</button><button data-sec="300">00:05:00</button><button data-sec="900">00:15:00</button><button data-sec="1800">00:30:00</button>
+              </div>
+            </label>
+            <label class="field">
+              <span>Number of clips</span>
+              <div class="stepper">
+                <button type="button" data-lstep="-1" aria-label="Fewer clips">âˆ’</button>
+                <input id="liveCount" value="1" inputmode="numeric" spellcheck="false" aria-label="Number of clips">
+                <button type="button" data-lstep="1" aria-label="More clips">+</button>
+              </div>
+              <div class="field-note" id="liveTotal">Total capture: 1:00</div>
+            </label>
+          </div>
+
+          <label class="field inline hidden" id="schedField">
+            <span>Start at</span>
+            <input id="schedAt" type="datetime-local">
+            <div class="field-note">Keep ClipForge running — it captures on your machine at that time.</div>
+          </label>
+
+          <label class="field inline">
+            <span>Name prefix <em>optional</em></span>
+            <input id="livePrefix" placeholder="auto from stream title" spellcheck="false">
+          </label>
+
+          <div class="notice">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 8v5m0 3.5v.01M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20.2h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <div><strong>Yes — it records from a running live stream</strong>
+            <p>Capture starts the moment you press Start and produces your clips while the stream is still live. It cannot rewind to a moment that already passed — Twitch has no DVR buffer and YouTube's is not reachable through this pipeline. For past moments, wait for the VOD and cut it exactly with <b>New clip</b>.</p></div>
+          </div>
+
+          <div class="panel-foot">
+            <div class="est" id="liveEst">Up to 1080p · exact length · MP4</div>
+            <button class="btn primary lg" id="liveStartBtn">Start capture</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SHORTS ============ -->
+      <section class="view" id="view-shorts">
+        <div class="lib-head">
+          <div>
+            <h1>Shorts</h1>
+            <p class="panel-sub">Turn any clip into a vertical short: facecam on top, gameplay below, watermark, viral score and captions.</p>
+          </div>
+          <div class="queue-actions"><button class="btn ghost sm" id="shortRefresh">Refresh clips</button></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><div><h2>Source</h2><p class="panel-sub">Pick something from your Library, or paste any video file on this PC.</p></div></div>
+          <div class="grid-2">
+            <label class="field"><span>Library clip</span><select id="shortSource"><option value="">— choose a clip —</option></select></label>
+            <label class="field"><span>Or a file path</span>
+              <div class="input-row"><input id="shortPath" placeholder="C:\videos\stream.mp4" spellcheck="false"><button class="btn ghost sm" id="shortBrowse">Browse…</button><button class="btn sm" id="shortLoad">Load</button></div>
+            </label>
+          </div>
+          <div class="field inline"><div class="field-note" id="shortInfo">No source loaded yet.</div></div>
+          <div class="grid-3">
+            <div class="field"><span>Auto moments</span><button class="btn sm" id="findMoments">Scan source</button></div>
+            <label class="field"><span>Clip length</span><input id="momLen" value="00:00:25"></label>
+            <label class="field"><span>How many</span><input id="momCount" value="5"></label>
+          </div>
+          <div id="moments" class="moments hidden"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>Layout</h2><p class="panel-sub">Place the facecam anywhere, or use gameplay only for videos without a cam.</p></div>
+            <select id="layoutMode">
+              <option value="stack">Facecam above gameplay</option>
+              <option value="pip">Floating facecam</option>
+              <option value="gameplay">Gameplay only</option>
+            </select>
+          </div>
+          <div class="layout-presets">
+            <button data-preset="top">Top</button>
+            <button data-preset="bottom">Bottom</button>
+            <button data-preset="left">Left</button>
+            <button data-preset="right">Right</button>
+            <button data-preset="pip">Floating</button>
+            <button data-preset="gameplay">No facecam</button>
+          </div>
+          <div class="grid-3">
+            <label class="field"><span>Face X %</span><input id="lfX" value="4"></label>
+            <label class="field"><span>Face Y %</span><input id="lfY" value="2"></label>
+            <label class="field"><span>Face W %</span><input id="lfW" value="92"></label>
+          </div>
+          <div class="grid-3">
+            <label class="field"><span>Face H %</span><input id="lfH" value="29"></label>
+            <label class="field"><span>Game X %</span><input id="lgX" value="0"></label>
+            <label class="field"><span>Game Y %</span><input id="lgY" value="31"></label>
+          </div>
+          <div class="grid-3">
+            <label class="field"><span>Game W %</span><input id="lgW" value="100"></label>
+            <label class="field"><span>Game H %</span><input id="lgH" value="69"></label>
+            <div class="field"><span>Tip</span><div class="field-note">Percentages of the final canvas. Preview to check.</div></div>
+          </div>
+        </div>
+
+        <div class="short-grid">
+          <div class="panel">
+            <div class="panel-head"><div><h2>Facecam crop</h2><p class="panel-sub">Drag the box over the streamer's camera.</p></div></div>
+            <div class="crop-wrap" id="cropWrap">
+              <video id="cropVideo" controls playsinline preload="metadata"></video>
+              <div class="crop-box" id="cropBox"><span class="crop-handle"></span></div>
+            </div>
+            <div class="crop-fields">
+              <label class="mini"><span>X</span><input id="fcX" value="0"></label>
+              <label class="mini"><span>Y</span><input id="fcY" value="0"></label>
+              <label class="mini"><span>W</span><input id="fcW" value="100"></label>
+              <label class="mini"><span>H</span><input id="fcH" value="100"></label>
+            </div>
+            <div class="crop-detect">
+              <button class="btn ghost sm" id="detectFaces">Detect facecam</button>
+              <span class="est" id="faceInfo">Scans the video for faces</span>
+            </div>
+            <div id="faceRegions" class="moments hidden"></div>
+          </div>
+
+          <div class="panel preview-panel">
+            <div class="panel-head"><div><h2>Short preview</h2></div><div class="panel-actions"><button class="btn ghost sm" id="playPreview">Play</button><button class="btn sm" id="shortPreviewBtn">Preview</button></div></div>
+            <div class="preview-wrap">
+              <div class="preview-stage" id="previewStage">
+                <img id="previewImg" class="hidden" alt="Short preview">
+                <video id="previewVideo" class="hidden" controls playsinline></video>
+                <div class="ph" id="previewPh">Press Preview</div>
+                <div class="ov-layer" id="ovLayer">
+                  <div class="ov-cap" id="ovCap"></div>
+                  <div class="ov-wm" id="ovWm"></div>
+                </div>
+                <div class="safe-layer hidden" id="safeLayer"></div>
+              </div>
+            </div>
+            <div class="safe-bar">
+              <label class="check inline"><input type="checkbox" id="safeOn"> <span>Safe zones</span></label>
+              <select id="safePlatform">
+                <option value="tiktok">TikTok</option>
+                <option value="instagram">Instagram Reels</option>
+                <option value="youtube">YouTube Shorts</option>
+                <option value="facebook">Facebook Reels</option>
+                <option value="x">X (Twitter)</option>
+              </select>
+            </div>
+            <div class="grid-2 tight">
+              <label class="field"><span>Aspect</span>
+                <select id="shortAspect">
+                  <option value="9:16">9:16 · 1080×1920</option>
+                  <option value="4:5">4:5 · 1080×1350</option>
+                  <option value="1:1">1:1 · 1080×1080</option>
+                </select>
+              </label>
+              <label class="field"><span>Start</span><input id="shortStart" value="00:00:00"></label>
+            </div>
+            <div class="grid-2 tight">
+              <label class="field"><span>Duration</span><input id="shortDuration" value="00:00:20"></label>
+              <label class="field"><span>Title</span><input id="shortTitle" placeholder="GTA 6 Stolen Plane"></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>Watermark</h2><p class="panel-sub">Applies to every short you render with these settings.</p></div>
+            <button class="btn sm" id="saveWatermark">Save as default</button>
+          </div>
+          <div class="grid-3">
+            <label class="field"><span>Text</span><input id="wmText" placeholder="@yourhandle"></label>
+            <label class="field"><span>Image / logo path</span><input id="wmImage" placeholder="C:\logo.png" spellcheck="false"></label>
+            <label class="field"><span>Position</span>
+              <select id="wmPos">
+                <option value="bottom-right">Bottom right</option>
+                <option value="bottom-left">Bottom left</option>
+                <option value="top-right">Top right</option>
+                <option value="top-left">Top left</option>
+                <option value="center">Center</option>
+              </select>
+            </label>
+          </div>
+          <div class="grid-3">
+            <label class="field"><span>Text colour</span><input type="color" id="wmColor" value="#ffffff"></label>
+            <label class="field"><span>Font</span>
+              <select id="wmFont">
+                <option value="Arial">Arial Bold</option>
+                <option value="Arial Black">Arial Black</option>
+                <option value="Segoe UI Black">Segoe UI Black</option>
+                <option value="Impact">Impact</option>
+                <option value="Verdana">Verdana Bold</option>
+                <option value="Tahoma">Tahoma Bold</option>
+                <option value="Georgia">Georgia Bold</option>
+                <option value="Trebuchet MS">Trebuchet Bold</option>
+                <option value="Courier New">Courier Bold</option>
+                <option value="Comic Sans MS">Comic Sans Bold</option>
+              </select>
+            </label>
+            <label class="field"><span>Custom font <em>optional</em></span><input id="wmFontFile" placeholder="C:\fonts\Bebas.ttf" spellcheck="false"></label>
+          </div>
+          <div class="grid-3">
+            <label class="field"><span>X position <b id="wmXVal">88%</b></span><input type="range" id="wmX" min="0" max="100" value="88"></label>
+            <label class="field"><span>Y position <b id="wmYVal">92%</b></span><input type="range" id="wmY" min="0" max="100" value="92"></label>
+            <label class="field"><span>Z scale <b id="wmZVal">100%</b></span><input type="range" id="wmZ" min="30" max="300" value="100"></label>
+          </div>
+          <div class="grid-3">
+            <label class="field"><span>Opacity <b id="wmOpacityVal">70%</b></span><input type="range" id="wmOpacity" min="5" max="100" value="70"></label>
+            <label class="field"><span>Size <b id="wmSizeVal">42</b></span><input type="range" id="wmSize" min="12" max="96" value="42"></label>
+            <label class="field"><span>Image width <b id="wmWidthVal">180</b></span><input type="range" id="wmWidth" min="60" max="400" value="180"></label>
+          </div>
+          <div class="panel-foot">
+            <div class="est" id="shortEst">Renders at 1080×1920, 30 fps</div>
+            <button class="btn primary lg" id="renderShort">Render short</button>
+          </div>
+          <div class="short-progress hidden" id="shortProgress">
+            <div class="q-bar"><i id="shortBar"></i></div>
+            <div class="est" id="shortStage">Starting…</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>Caption</h2><p class="panel-sub">On-screen text burned into the short. You type it — or transcribe the audio.</p></div>
+            <div class="panel-actions">
+              <button class="btn sm" id="autoCaption">Auto captions</button>
+              <button class="btn ghost sm" id="clearCaption">Clear</button>
+            </div>
+          </div>
+          <div class="grid-3">
+            <label class="field"><span>Caption text</span><input id="capText" placeholder="HE STOLE A PLANE" spellcheck="false"></label>
+            <label class="field"><span>Design</span>
+              <select id="capStyle">
+                <option value="clean">Clean · fade</option>
+                <option value="pop">Pop · scale in</option>
+                <option value="beast">Beast · bold pop</option>
+                <option value="hormozi">Hormozi · yellow</option>
+                <option value="karaoke">Karaoke · word fill</option>
+                <option value="word">Word highlight</option>
+                <option value="rainbow">Rainbow words</option>
+                <option value="typewriter">Typewriter</option>
+                <option value="slide">Slide up</option>
+                <option value="shake">Shake</option>
+                <option value="bounce">Bounce</option>
+                <option value="box">Box · black plate</option>
+                <option value="highlight">Highlight · yellow plate</option>
+                <option value="neon">Neon · glow</option>
+              </select>
+            </label>
+            <label class="field"><span>Position</span>
+              <select id="capPos">
+                <option value="top">Top</option>
+                <option value="center">Center</option>
+                <option value="bottom" selected>Bottom</option>
+              </select>
+            </label>
+          </div>
+          <div class="grid-3">
+            <label class="field"><span>Text colour</span><input type="color" id="capColor" value="#ffffff"></label>
+            <label class="field"><span>Highlight colour</span><input type="color" id="capHighlight" value="#ffd400"></label>
+            <label class="field"><span>Outline colour</span><input type="color" id="capStrokeColor" value="#000000"></label>
+            <label class="field"><span>Font</span>
+              <select id="capFont">
+                <option value="Arial">Arial Bold</option>
+                <option value="Arial Black">Arial Black</option>
+                <option value="Segoe UI Black">Segoe UI Black</option>
+                <option value="Impact">Impact</option>
+                <option value="Verdana">Verdana Bold</option>
+                <option value="Tahoma">Tahoma Bold</option>
+                <option value="Georgia">Georgia Bold</option>
+                <option value="Trebuchet MS">Trebuchet Bold</option>
+                <option value="Courier New">Courier Bold</option>
+                <option value="Comic Sans MS">Comic Sans Bold</option>
+              </select>
+            </label>
+          </div>
+          <div class="grid-3">
+            <label class="field"><span>Size <b id="capSizeVal">84</b></span><input type="range" id="capSize" min="24" max="160" value="84"></label>
+            <label class="field"><span>Outline <b id="capStrokeVal">4</b></span><input type="range" id="capStroke" min="0" max="12" value="4"></label>
+            <label class="field"><span>Shadow Z / blur <b id="capShadowVal">8</b></span><input type="range" id="capShadow" min="0" max="40" value="8"></label>
+          </div>
+          <div class="grid-3">
+            <label class="check inline"><input type="checkbox" id="capShadowOn" checked> <span>Drop shadow</span></label>
+            <label class="field"><span>Shadow colour</span><input type="color" id="capShadowColor" value="#000000"></label>
+            <label class="field"><span>Shadow opacity <b id="capShadowOpVal">70%</b></span><input type="range" id="capShadowOp" min="0" max="100" value="70"></label>
+          </div>
+          <div class="grid-3">
+            <label class="field"><span>Shadow X <b id="capShXVal">6</b></span><input type="range" id="capShX" min="-40" max="40" value="6"></label>
+            <label class="field"><span>Shadow Y <b id="capShYVal">6</b></span><input type="range" id="capShY" min="-40" max="40" value="6"></label>
+            <div class="field"><span>Tip</span><div class="field-note">Z = blur/softness. X/Y = direction.</div></div>
+            <label class="field"><span>Wrap <em>characters</em></span><input id="capWrap" value="22"></label>
+          </div>
+          <div class="grid-3">
+            <label class="field"><span>Plate colour</span><input type="color" id="capBox" value="#000000"></label>
+            <label class="field"><span>Plate opacity <b id="capBoxOpVal">60%</b></span><input type="range" id="capBoxOp" min="0" max="100" value="60"></label>
+            <label class="check inline"><input type="checkbox" id="capBoxOn"> <span>Show plate</span></label>
+          </div>
+          <div class="grid-3">
+            <label class="field"><span>X position <b id="capXVal">50%</b></span><input type="range" id="capX" min="0" max="100" value="50"></label>
+            <label class="field"><span>Y position <b id="capYVal">82%</b></span><input type="range" id="capY" min="0" max="100" value="82"></label>
+            <label class="field"><span>Z scale <b id="capZVal">100%</b></span><input type="range" id="capZ" min="30" max="250" value="100"></label>
+          </div>
+          <div class="grid-3">
+            <label class="check inline"><input type="checkbox" id="capChunk" checked> <span>Timed captions (from transcript)</span></label>
+            <label class="field"><span>Words per chunk</span><input id="capPerChunk" value="4"></label>
+            <div class="field"><span>Source</span><div class="field-note">Uses transcript timings — run Auto captions first.</div></div>
+          </div>
+          <div class="grid-3">
+            <label class="check inline"><input type="checkbox" id="capUpper" checked> <span>Uppercase</span></label>
+            <label class="field"><span>Custom font <em>optional</em></span><input id="capFontFile" placeholder="C:\fonts\Bebas.ttf" spellcheck="false"></label>
+            <div class="field"><span>Tip</span><div class="field-note">Type a caption, or run Auto captions to transcribe the clip.</div></div>
+          </div>
+          <div class="grid-2">
+            <label class="check inline"><input type="checkbox" id="capSkip"> <span>Source already has captions - don't add mine</span></label>
+            <div class="field"><span>Tip</span><div class="field-note">Use this for downloaded Shorts that already contain text.</div></div>
+          </div>
+          <div class="transcript hidden" id="transcriptWrap">
+            <div class="transcript-head">
+              <span id="transcriptInfo">Transcript</span>
+              <div class="panel-actions">
+                <select id="trModel" class="mini-select"><option value="small" selected>Small - accurate (recommended)</option><option value="tiny">Tiny - fast / rough</option></select>
+                <button class="btn ghost sm" id="useHook">Use first line</button>
+              </div>
+            </div>
+            <textarea id="transcriptText" readonly spellcheck="false"></textarea>
+            <div class="transcript-tools">
+              <input id="trFind" placeholder="find word" spellcheck="false">
+              <input id="trReplace" placeholder="replace with (empty = delete)" spellcheck="false">
+              <button class="btn sm" id="trApply">Replace</button>
+              <button class="btn ghost sm" id="trUndo">Undo</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>Extras</h2><p class="panel-sub">Cover frame, end card and background music.</p></div>
+          </div>
+          <div class="grid-3">
+            <label class="check inline"><input type="checkbox" id="cleanExport"> <span>Clean copy — no caption or watermark</span></label>
+            <div class="field"><span>Cover frame</span><button class="btn sm" id="saveCover">Save frame at Start</button></div>
+            <label class="field"><span>Music file <em>optional</em></span><input id="musicPath" placeholder="C:\music\beat.mp3" spellcheck="false"></label>
+          </div>
+          <div class="grid-3">
+            <label class="check inline"><input type="checkbox" id="ecOn"> <span>End card</span></label>
+            <label class="field"><span>End card text</span><input id="ecText" value="Follow for more"></label>
+            <label class="field"><span>End card seconds <b id="ecSecVal">3</b></span><input type="range" id="ecSec" min="1" max="10" value="3"></label>
+          </div>
+          <div class="grid-3">
+            <label class="field"><span>Music volume <b id="musVolVal">18%</b></span><input type="range" id="musVol" min="2" max="100" value="18"></label>
+            <label class="check inline"><input type="checkbox" id="musDuck" checked> <span>Duck under voice</span></label>
+            <div class="field"><span>Note</span><div class="field-note">Music loops to the clip length. End card covers the last few seconds.</div></div>
+          </div>
+        </div>
+
+        <div class="panel hidden" id="shortResult">
+          <div class="panel-head"><div><h2>Result</h2><p class="panel-sub">Ready to post. Captions and hashtags are written to the clip folder too.</p></div></div>
+          <div class="result-grid">
+            <video id="shortVideo" controls playsinline></video>
+            <div class="result-meta">
+              <div class="score-row">
+                <div class="score-ring" id="scoreRing">—</div>
+                <div id="scoreBreak"></div>
+              </div>
+              <h3>Titles</h3>
+              <ol id="titleList" class="title-list"></ol>
+              <h3>Hashtags</h3>
+              <div id="hashList" class="hash-list"></div>
+              <div class="panel-actions">
+                <a class="btn primary sm" id="shortDownload" download>Download</a>
+                <button class="btn ghost sm" id="shortAgain">Render another</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CHANNELS ============ -->
+      <section class="view" id="view-channels">
+        <div class="lib-head">
+          <div>
+            <h1>Channels</h1>
+            <p class="panel-sub">Watch channels and start recording automatically when they go live. Add three or thirty — they are checked one at a time.</p>
+          </div>
+          <div class="queue-actions">
+            <button class="btn ghost sm" id="chCheckAll">Check all now</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>Add a channel</h2><p class="panel-sub">Paste a YouTube channel URL or <code>@handle</code>, or a Twitch channel URL.</p></div>
+          </div>
+          <div class="grid-3">
+            <label class="field">
+              <span>Channel</span>
+              <input id="chUrl" placeholder="@LofiGirl  ·  https://twitch.tv/esl_cs" spellcheck="false">
+            </label>
+            <label class="field">
+              <span>Capture mode</span>
+              <select id="chMode">
+                <option value="continuous">Continuous · 60 min chunks</option>
+                <option value="sample">Sampling · 15 min every 3 h</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Quality</span>
+              <select id="chQuality">
+                <option value="720">720p</option>
+                <option value="480">480p</option>
+                <option value="1080">1080p</option>
+              </select>
+            </label>
+          </div>
+          <div class="panel-foot">
+            <div class="est" id="chEst">Continuous â‰ˆ 1.1 GB/hour at 720p · Sampling â‰ˆ 280 MB per capture</div>
+            <button class="btn primary" id="chAdd">Add channel</button>
+          </div>
+        </div>
+
+        <div class="channel-list" id="channelList"></div>
+
+        <div class="empty-state hidden" id="chEmpty">
+          <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="6.5" width="17" height="12" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="m10 10 4.5 2.5L10 15z" fill="currentColor"/></svg></div>
+          <h3>No channels watched yet</h3>
+          <p>Add at least three channels. When one goes live, ClipForge starts recording within about a minute.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><div><h2>Multi-day streams</h2><p class="panel-sub">What 5 or 10 days actually costs.</p></div></div>
+          <div class="legal-note">
+            <p>A 5-day stream is 120 hours; 10 days is 240 hours. Continuous capture at 720p is roughly <b>1.1 GB per hour</b>, so 5 days â‰ˆ <b>130 GB</b> and 10 days â‰ˆ <b>260 GB</b>.</p>
+            <p>ClipForge records in 60-minute chunks, so a crash, restart or dropped connection costs one chunk instead of the whole stream, and the next chunk starts automatically while the channel is still live. YouTube also splits very long archives into 12-hour parts — chunks avoid that problem entirely.</p>
+            <p>If you do not need every minute, switch that channel to <b>Sampling</b>: 15 minutes every 3 hours, roughly 2 GB per day, still enough to catch the moments that matter.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ LIBRARY ============ -->
+      <section class="view" id="view-library">
+        <div class="lib-head">
+          <div>
+            <h1>Library</h1>
+            <p class="panel-sub" id="libSub">Everything you have cut lives in <code>clips/</code>.</p>
+          </div>
+          <div class="lib-tools">
+            <input id="libSearch" class="search" placeholder="Filter clips…" spellcheck="false">
+            <button class="btn ghost sm" id="libRefresh">Refresh</button>
+          </div>
+        </div>
+        <div class="clip-grid" id="clipGrid"></div>
+        <div class="empty-state hidden" id="libEmpty">
+          <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h10M4 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+          <h3>No clips yet</h3>
+          <p>Cut your first moment — it will show up here with a preview and a download button.</p>
+          <button class="btn primary" data-view="new">Make a clip</button>
+        </div>
+      </section>
+
+      <!-- ============ SCHEDULE ============ -->
+      <section class="view" id="view-schedule">
+        <div class="lib-head">
+          <div>
+            <h1>Schedule</h1>
+            <p class="panel-sub">Queue finished clips to your channels. Rumble and Twitch are assisted hand-offs.</p>
+          </div>
+          <div class="lib-tools">
+            <button class="btn ghost sm" id="schedRefresh">Refresh</button>
+            <button class="btn ghost sm" id="schedSettingsToggle">API settings</button>
+            <a class="btn ghost sm" href="/guide.html" target="_blank" rel="noopener">Setup guide</a>
+          </div>
+        </div>
+
+        <div class="queue-banner hidden" id="schedBanner"></div>
+
+        <details class="panel sched-settings" id="schedSettings">
+          <summary>Platform credentials &amp; public media URL</summary>
+          <div class="panel-body" id="schedSettingsBody"></div>
+          <div class="sched-settings-foot">
+            <button class="btn primary sm" id="schedSettingsSave" type="button">Save credentials</button>
+            <span class="panel-sub">Secrets stay on this PC in <code>data/schedule.json</code>.</span>
+          </div>
+        </details>
+
+        <div class="sched-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <div><h2>Accounts</h2><p class="panel-sub">Connect once; scheduled posts reuse the token.</p></div>
+              <span class="pill" id="schedAccPill">0 connected</span>
+            </div>
+            <div class="panel-body sched-accounts" id="schedAccounts"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div><h2>New post</h2><p class="panel-sub">Pick a clip, write once, post everywhere.</p></div>
+            </div>
+            <form class="panel-body sched-form" id="schedForm">
+              <label class="field"><span>Clip</span><select id="schedClip" required></select></label>
+              <div class="grid-2">
+                <label class="field"><span>Title</span><input id="schedTitle" maxlength="200" placeholder="Clip title"></label>
+                <label class="field"><span>When</span><input id="schedWhen" type="datetime-local"></label>
+              </div>
+              <label class="field"><span>Caption</span><textarea id="schedCaption" rows="4" placeholder="Hook + context + call to action"></textarea></label>
+              <label class="field"><span>Hashtags</span><input id="schedTags" placeholder="gaming, gta6, funny"></label>
+              <div class="field"><span>Platforms</span><div class="sched-platforms" id="schedPlatforms"></div></div>
+              <div class="grid-2">
+                <label class="field"><span>Privacy</span><select id="schedPrivacy"><option value="public">Public</option><option value="unlisted">Unlisted</option><option value="private">Private</option></select></label>
+                <label class="field"><span>Options</span><label class="check inline"><input type="checkbox" id="schedShorts" checked> <span>Mark as Short</span></label></label>
+              </div>
+              <div class="sched-actions">
+                <button class="btn primary" type="submit" id="schedSubmit">Schedule post</button>
+                <button class="btn ghost" type="button" id="schedNowBtn">Post now</button>
+              </div>
+              <p class="panel-sub" id="schedHint">Instagram needs a public clip URL. Rumble and Twitch open their upload pages.</p>
+            </form>
+          </div>
+        </div>
+
+        <div class="panel sched-queue">
+          <div class="panel-head">
+            <div><h2>Queue</h2><p class="panel-sub">Scheduled, publishing and finished posts.</p></div>
+            <span class="pill" id="schedQueuePill">0</span>
+          </div>
+          <div id="schedPosts" class="sched-posts"></div>
+        </div>
+      </section>
+
+      <!-- ============ QUEUE ============ -->
+      <section class="view" id="view-queue">
+        <div class="lib-head">
+          <div>
+            <h1>Queue</h1>
+            <p class="panel-sub" id="queueSub">Nothing running. Jobs you start appear here.</p>
+          </div>
+          <div class="queue-actions">
+            <button class="btn ghost sm" id="pauseBtn">Pause queue</button>
+            <button class="btn ghost sm" id="cancelAllBtn">Cancel active</button>
+            <button class="btn ghost sm" id="clearFinishedBtn">Clear finished</button>
+          </div>
+        </div>
+
+        <div class="queue-banner hidden" id="pauseBanner">
+          <b>Queue paused.</b> The job already running will finish; everything else waits until you resume.
+        </div>
+
+        <div class="queue-list" id="queueList"></div>
+
+        <div class="empty-state hidden" id="queueEmpty">
+          <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h10M4 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+          <h3>Queue is empty</h3>
+          <p>Start a clip job or a live capture and you can watch, pause or cancel it here.</p>
+          <button class="btn primary" data-view="new">Make a clip</button>
+        </div>
+      </section>
+
+      <!-- ============ SETUP ============ -->
+      <section class="view" id="view-setup">
+        <div class="lib-head">
+          <div><h1>Setup</h1><p class="panel-sub">Two binaries do all the work. ClipForge can fetch them for you.</p></div>
+          <button class="btn ghost sm" id="systemRefresh">Re-check</button>
+        </div>
+
+        <div class="tool-grid" id="toolGrid"></div>
+
+        <div class="panel">
+          <div class="panel-head"><div><h2>Media engine self-test</h2><p class="panel-sub">Generates a synthetic 20s video, cuts 5 seconds out of it, and verifies the duration.</p></div>
+            <button class="btn sm" id="selfTestBtn">Run test</button>
+          </div>
+          <div id="selfTestOut" class="test-out muted">Not run yet.</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><div><h2>Preferences</h2><p class="panel-sub">Optional. Cookies unlock private, sub-only or age-restricted sources.</p></div></div>
+          <div class="grid-2">
+            <label class="field">
+              <span>Cookies file <em>optional</em></span>
+              <input id="cookiesPath" placeholder="C:\path\to\cookies.txt" spellcheck="false">
+              <div class="field-note">Export with a “Get cookies.txt” browser extension. Needed for some Twitch sub-only VODs and age-restricted YouTube videos.</div>
+            </label>
+            <div class="field">
+              <span>Clips folder</span>
+              <div class="input-row">
+                <input id="clipsDir" spellcheck="false" placeholder="D:\Clips">
+                <button class="btn sm" id="browseDir">Browse…</button>
+              </div>
+              <div class="field-note" id="dirInfo">Any drive or folder. Do not use a cloud-synced folder.</div>
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" id="moveClips"> <span>Move existing clips to the new folder</span></label>
+          <div class="panel-foot"><div class="est" id="cfgStatus"></div><button class="btn sm" id="saveCfg">Save preferences</button></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><div><h2>How it works</h2></div></div>
+          <div class="flow">
+            <div class="flow-step"><b>1</b><span>yt-dlp reads the source and signs the media URLs</span></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step"><b>2</b><span>Only the requested byte range is downloaded</span></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step"><b>3</b><span>FFmpeg re-encodes the cut points and remuxes</span></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step"><b>4</b><span>The clip lands in <code>clips/</code> with a thumbnail</span></div>
+          </div>
+        </div>
+
+        <div class="panel legal">
+          <div class="panel-head"><div><h2>Use it responsibly</h2></div></div>
+          <p>Only capture content you own or have permission to use. Respect YouTube's and Twitch's terms, and the rights of the creators whose streams you clip. This tool is a local recorder — nothing is uploaded anywhere.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-body">
+    <button class="modal-close" data-close="1">×</button>
+    <div class="modal-video"><video id="modalVideo" controls playsinline></video></div>
+    <div class="modal-meta">
+      <h3 id="modalTitle">—</h3>
+      <div class="source-facts" id="modalFacts"></div>
+      <div class="modal-actions">
+        <a class="btn primary sm" id="modalDownload" download>Download</a>
+        <button class="btn ghost sm" id="modalShort">Make short</button>
+        <button class="btn ghost sm" id="modalRepair">Repair</button>
+        <button class="btn danger sm" id="modalDelete">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="videoModal">
+  <div class="modal-backdrop" data-vclose="1"></div>
+  <div class="modal-body dir-body">
+    <button class="modal-close" data-vclose="1">×</button>
+    <div class="dir-head">
+      <h3>Choose a video file</h3>
+      <div class="dir-path" id="vPath">This PC</div>
+    </div>
+    <div class="dir-quick" id="vQuick"></div>
+    <div class="dir-list" id="vList"></div>
+    <div class="dir-foot">
+      <button class="btn ghost sm" id="vUp">â†‘ Up</button>
+      <span class="est">Click a file to load it</span>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="dirModal">
+  <div class="modal-backdrop" data-dclose="1"></div>
+  <div class="modal-body dir-body">
+    <button class="modal-close" data-dclose="1">×</button>
+    <div class="dir-head">
+      <h3>Choose clips folder</h3>
+      <div class="dir-path" id="dirPath">This PC</div>
+    </div>
+    <div class="dir-quick" id="dirQuick"></div>
+    <div class="dir-list" id="dirList"></div>
+    <div class="dir-foot">
+      <button class="btn ghost sm" id="dirUp">â†‘ Up</button>
+      <button class="btn primary sm" id="dirUse">Use this folder</button>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js?v=6"></script>
+<script src="/schedule.js?v=4"></script>
+<script src="/shorts.js?v=8"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,13 @@
+{
+  "name": "clipforge",
+  "version": "1.0.0",
+  "description": "Local clip studio for YouTube and Twitch — cut exact ranges from VODs and record live streams.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js --open"
+  },
+  "engines": { "node": ">=18" },
+  "private": true,
+  "license": "MIT"
+}
